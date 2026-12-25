@@ -72,8 +72,9 @@ def play_along(body: dict[str, Any]) -> dict[str, Any]:
         stances[crew[0]] = "B"
     turn = len(data.get("earlier", []))
     return {
+        "player_argument": "good" if "player_says" in data else "none",
         "stances": [
-            {"companion": id, "says_option": option, "conviction": 2}
+            {"companion": id, "why": "It suits them.", "says_option": option, "conviction": 2}
             for id, option in stances.items()
         ],
         "lines": [

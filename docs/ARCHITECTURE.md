@@ -1,6 +1,6 @@
 # Jailbreak: architecture plan
 
-Status: accepted 26 Dec 2026. Milestones 1 to 4 are built. No real AI reply has been used yet.
+Status: accepted 26 Dec 2026. Milestones 1 to 4 are built. Real runs have been played with Gemini, not yet with Claude.
 
 This is a brand-new game. No code, content, names or art come from the old Godot project.
 
@@ -152,7 +152,7 @@ Each round makes one request in which the AI writes all four characters. Four se
 
 ### Making replies reliable
 
-- **Stances come before lines in the model's schema.** The AI commits to who changes their mind, then writes dialogue to match.
+- **The model judges the player's argument first, then stances, then lines.** Without that first step, lazy messages sometimes worked. The AI commits to who changes their mind, then writes dialogue to match.
 - **Stances are a list in the model's schema.** Structured outputs can't express a map with changing keys. The server converts it to the map in the spec.
 - **The server checks what the schema can't.** Structured outputs don't enforce text length, number ranges or list sizes. The server also checks that every speaker is in the crew, and compares fixed values case-insensitively.
 - **Small faults are repaired without another call:**

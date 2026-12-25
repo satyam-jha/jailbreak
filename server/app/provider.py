@@ -15,6 +15,7 @@ from app.prompts import SYSTEM
 
 DEFAULT_MODEL = "claude-haiku-5-5"
 TIMEOUT_SECONDS = 10
+RETRY_SECONDS = 0.5
 # Covers thinking plus the reply. Only tokens actually used are billed.
 MAX_TOKENS = 4000
 
@@ -130,10 +131,8 @@ class Gemini(Provider):
         if not self._key:
             raise NoReply("no GEMINI_API_KEY, see server/.env.example")
         try:
-            response = await self._client.post(
-                self.URL,
-                headers={"x-goog-api-key": self._key, "Api-Revision": "2026-05-20"},
-                json={
+            response = await self._post(
+                {
                     "model": self.model,
                     "system_instruction": SYSTEM,
                     "input": prompt,
@@ -148,7 +147,7 @@ class Gemini(Provider):
                     },
                     # Otherwise Google keeps each request for later retrieval.
                     "store": False,
-                },
+                }
             )
             body = response.json()
         except httpx2.HTTPError as error:
@@ -179,6 +178,15 @@ class Gemini(Provider):
             )
         except (AttributeError, KeyError, TypeError) as error:
             raise NoReply("Gemini sent an answer in an unknown form") from error
+
+    async def _post(self, body: dict[str, Any]) -> httpx2.Response:
+        headers = {"x-goog-api-key": self._key or "", "Api-Revision": "2026-05-20"}
+        response = await self._client.post(self.URL, headers=headers, json=body)
+        if response.status_code == 503:
+            # Google is briefly overloaded, and says so quickly. The total time limit still holds.
+            await asyncio.sleep(RETRY_SECONDS)
+            response = await self._client.post(self.URL, headers=headers, json=body)
+        return response
 
 
 def _reason(body: Any) -> str:

@@ -3,8 +3,8 @@
 A funny top-down 2D jail-escape game with AI companions who break their promises.
 
 **Status:** milestone 4 of 6. A full run is playable offline with canned lines, or live with Gemini or
-Claude writing the crew's dialogue. The live path is tested against stand-ins, not yet with a real reply
-from either. Art is placeholder and there is no sound yet.
+Claude writing the crew's dialogue. Real runs have been played with Gemini. Claude is only
+tested against a stand-in. Art is placeholder and there is no sound yet.
 
 ## Set up
 
@@ -47,7 +47,8 @@ cp server/.env.example server/.env
 
 - **Gemini** (`gemini-3.5-flash-lite`) has a free tier. Create a key at
   [aistudio.google.com/api-keys](https://aistudio.google.com/api-keys) and set `GEMINI_API_KEY`. On the
-  free tier, Google uses what players type to improve its products.
+  free tier, Google uses what players type to improve its products, and allows only a limited number of
+  calls per minute and per day. Your own limits are in [AI Studio](https://aistudio.google.com/rate-limit).
 - **Claude** (`claude-haiku-5-5`) is paid. Set `AI_API_KEY`, or run `ant auth login`, which opens the
   browser and creates no key ([install the ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)).
 

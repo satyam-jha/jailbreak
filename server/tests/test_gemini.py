@@ -53,7 +53,11 @@ def test_a_huddle_and_the_request_behind_it(client: TestClient) -> None:
     assert "test-key" not in str(request.url)
     assert body["store"] is False
     assert body["system_instruction"] == SYSTEM
-    assert list(body["response_format"]["schema"]["properties"]) == ["stances", "lines"]
+    assert list(body["response_format"]["schema"]["properties"]) == [
+        "player_argument",
+        "stances",
+        "lines",
+    ]
 
 
 def test_excuses(client: TestClient) -> None:
@@ -105,6 +109,23 @@ def test_no_key_becomes_502_without_calling_google(
     assert client.post("/v1/huddle", json=REACTION).status_code == 502
     assert "no GEMINI_API_KEY" in caplog.text
     assert seen == []
+
+
+@pytest.mark.parametrize(("failures", "status"), [(1, 200), (2, 502)])
+def test_an_overloaded_google_gets_one_more_try(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, failures: int, status: int
+) -> None:
+    monkeypatch.setattr(provider_module, "RETRY_SECONDS", 0)
+    busy = google_error(503, {"code": "service_unavailable", "message": "x"})
+    seen = use(lambda request: busy(request) if len(seen) <= failures else good(request))
+    assert client.post("/v1/huddle", json=REACTION).status_code == status
+    assert len(seen) == 2
+
+
+def test_a_used_up_quota_is_not_tried_again(client: TestClient) -> None:
+    seen = use(google_error(429, {"code": "quota_exceeded", "message": "x"}))
+    assert client.post("/v1/huddle", json=REACTION).status_code == 502
+    assert len(seen) == 1
 
 
 def test_a_lost_connection_becomes_502(client: TestClient) -> None:

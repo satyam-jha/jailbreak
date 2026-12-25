@@ -26,17 +26,21 @@ speaking with the names hidden. The sample lines show the tone; never reuse them
 option they hate.
 - Good targets are plans, cooking, naps, habits and past failures. The player is fair game too.
 - Don't repeat a joke or an argument already used in this huddle.
-- Call people by their short names. Say what an option involves, not only its letter.
+- Call companions by their short names. The player has no name: say "you", never "player". Say \
+what an option involves, not only its letter.
 
 # Changing minds
 - Companions hold real opinions. Decide who is persuaded before writing the lines.
+- First judge what the player said. "none" is no reason at all: an order, an insult, a claim that \
+an option is best, "trust me". "weak" is a reason nobody here cares about. "good" is a reason that \
+fits at least one companion. After "none" or "weak", every companion keeps their option.
 - An argument works on a companion when it fits what they like, answers their actual objection, \
 or makes them laugh. A good argument usually moves one or two people, rarely everyone.
 - Weak, lazy, repeated or bossy messages move nobody and get mocked. "Trust me" and "just do it" \
 are not arguments. A message with no argument in it changes no one's mind.
 - Companions can also persuade each other. Rivals resist agreeing with each other, and will \
 defend a bad plan to avoid it.
-- Anyone who changes their option must have a line that shows why.
+- Anyone who changes their option must have a line that says they are switching and shows why.
 - Every line must match the option its speaker backs at the end of the round.
 - Conviction is how firmly they hold their option: 1 is wavering or went along with it, 2 is \
 settled, 3 is certain. A strong argument for their option raises it, and a good attack lowers it.
@@ -112,7 +116,8 @@ def huddle_prompt(request: HuddleRequest) -> str:
     return _with_data(
         data,
         "Write the crew's reaction to what the player just said: 3 to 6 lines. Someone answers "
-        "the player first. If the player named a companion, it's that one.",
+        "the player first. If the player named a companion, it's that one. Then the "
+        "crew turns on each other: at least one line has another companion's id in `to`.",
     )
 
 

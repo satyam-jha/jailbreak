@@ -80,7 +80,7 @@ def test_the_request_to_claude(client: TestClient) -> None:
     assert body["output_config"]["effort"] == "low"
     assert body["system"][0]["cache_control"] == {"type": "ephemeral"}
     schema = body["output_config"]["format"]["schema"]
-    assert list(schema["properties"]) == ["stances", "lines"]
+    assert list(schema["properties"]) == ["player_argument", "stances", "lines"]
     assert "temperature" not in body
 
 
@@ -227,6 +227,27 @@ def test_small_faults_are_repaired(client: TestClient) -> None:
     assert [line["to"] for line in lines] == ["chef", "all", "all", "professor"]
 
 
+def test_a_round_aimed_only_at_the_player_is_kept(client: TestClient) -> None:
+    def all_to_player(draft: dict[str, Any]) -> None:
+        for line in draft["lines"]:
+            line.update(to="player")
+
+    use(edited(all_to_player))
+    lines = client.post("/v1/huddle", json=REACTION).json()["lines"]
+    assert [line["to"] for line in lines] == ["player"] * 4
+
+
+def test_a_line_that_names_a_companion_is_aimed_at_them(client: TestClient) -> None:
+    def name_one(draft: dict[str, Any]) -> None:
+        for line in draft["lines"]:
+            line.update(to="player")
+        draft["lines"][1].update(speaker="chef", text="Bhaji agrees with Granny? Never.")
+
+    use(edited(name_one))
+    lines = client.post("/v1/huddle", json=REACTION).json()["lines"]
+    assert [line["to"] for line in lines] == ["player", "granny", "player", "player"]
+
+
 def test_shorten() -> None:
     assert shorten("  two\n words ", 20) == "two words"
     assert shorten("x" * 140, 140) == "x" * 140
@@ -264,7 +285,6 @@ def _set(key: str, value: Any) -> Answer:
         edited(lambda draft: draft["stances"].append(draft["stances"][0])),
         edited(lambda draft: draft["stances"][0].update(conviction=4)),
         edited(lambda draft: draft["lines"][0].update(speaker="muscle")),
-        edited(lambda draft: [line.update(to="player") for line in draft["lines"]]),
         edited(lambda draft: [line.update(text=" ") for line in draft["lines"]]),
     ],
 )

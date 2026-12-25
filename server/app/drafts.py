@@ -4,10 +4,12 @@ Structured outputs fix the shape but not text length, list size or who is in the
 Small faults are repaired here. Anything worse raises BadDraft, and the game uses canned lines.
 """
 
-from typing import Annotated
+import logging
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, BeforeValidator
+from pydantic import BaseModel, BeforeValidator, Field
 
+from app.content import COMPANIONS
 from app.schemas import (
     EXCUSE_LENGTH,
     LINE_LENGTH,
@@ -25,6 +27,8 @@ from app.schemas import (
     Target,
 )
 
+log = logging.getLogger("jailbreak")
+
 MIN_LINES = 3
 MAX_OPENING_LINES = 4
 
@@ -40,6 +44,7 @@ _upper = BeforeValidator(lambda value: value.upper() if isinstance(value, str) e
 
 class StanceDraft(BaseModel):
     companion: Annotated[CompanionId, _lower]
+    why: str = Field(description="At most 8 words: what keeps them or moves them this round")
     says_option: Annotated[OptionId, _upper]
     conviction: Conviction
 
@@ -52,8 +57,12 @@ class LineDraft(BaseModel):
 
 
 class HuddleDraft(BaseModel):
-    """Stances come first, so who is persuaded is settled before writing what they say."""
+    """In thinking order: judge the message, settle who is persuaded, then write what they say.
 
+    The game never sees `player_argument` or `why`. They only make the rest more consistent.
+    """
+
+    player_argument: Literal["none", "weak", "good"]
     stances: list[StanceDraft]
     lines: list[LineDraft]
 
@@ -101,7 +110,14 @@ def finish_huddle(draft: HuddleDraft, request: HuddleRequest) -> HuddleReply:
     if len(lines) < MIN_LINES:
         raise BadDraft("too few lines")
     if not any(line.to in crew for line in lines):
-        raise BadDraft("nobody answers another companion")
+        # The prompt asks for this. A round without it is still better than canned lines.
+        for line in lines:
+            named = [c for c in crew if c != line.speaker and COMPANIONS[c]["short"] in line.text]
+            if named:
+                line.to = named[0]
+                break
+        else:
+            log.info("nobody answers another companion")
 
     speakers = {line.speaker for line in lines}
     for companion, option in crew.items():
