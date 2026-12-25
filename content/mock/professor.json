@@ -1,0 +1,55 @@
+{
+  "idle": [
+    "I agree with everything you're about to say, with reservations.",
+    "I've written a paper on this corridor. It was rejected by the corridor.",
+    "Statistically, one of us is the weak link. I've made a chart.",
+    "Yes. No. Well, define 'escape'."
+  ],
+  "argue": {
+    "clever": [
+      "The evidence favours using our brains, which narrows the volunteers considerably.",
+      "It is elegant, testable and only slightly doomed. I endorse it."
+    ],
+    "violent": [
+      "Brute force is a poor method, but I concede the results are reproducible.",
+      "I object on principle, and support it on schedule."
+    ],
+    "sneaky": [
+      "Stealth has the fewest variables. Most of the variables are in this group.",
+      "If nobody observes us, did we even break out? Precisely."
+    ],
+    "social": [
+      "People believe confident nonsense. I have sat on enough committees to know.",
+      "A conversation is merely an experiment with worse handwriting. Let's run it."
+    ],
+    "absurd": [
+      "It is absurd, and I regret that I can't disprove it.",
+      "I hate this option. Unfortunately, so will the guards."
+    ]
+  },
+  "rival": [
+    "{target}, I've footnoted your theory. The footnote says 'no'.",
+    "With respect, {target}, and I want to stress how little, please sit down.",
+    "{target}, peer review would require you to have peers."
+  ],
+  "insult": [
+    "{target}, I admire how you reached that conclusion without using any of the steps.",
+    "{target}'s proposal is bold, original and, in every measurable sense, wrong.",
+    "I'd explain it to you, {target}, but I left my crayons in the other cell."
+  ],
+  "switch": [
+    "I find myself persuaded. How deeply inconvenient.",
+    "Your logic holds. I've checked it twice, hoping it wouldn't.",
+    "Very well, I withdraw my objection and three of my footnotes."
+  ],
+  "stay": [
+    "An interesting point. I disagree with all of it.",
+    "You've made a strong case for a different argument.",
+    "I agree with you completely, except for the conclusion and the reasons."
+  ],
+  "excuse": [
+    "I voted for the option I meant to say I didn't mean.",
+    "New evidence emerged. I made it up, but it emerged.",
+    "I promised in theory. This was practice."
+  ]
+}

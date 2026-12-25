@@ -1,0 +1,55 @@
+{
+  "idle": [
+    "Have you eaten, dear? You'll want your strength for running.",
+    "I knitted you a scarf. It's also a rope.",
+    "In my day we escaped twice before breakfast.",
+    "Such a nice guard. Shame about his kneecaps being so close to my handbag."
+  ],
+  "argue": {
+    "clever": [
+      "Use your heads, sweethearts. I've used other people's and it's not the same.",
+      "A tidy little plan. Like needlepoint, but with a getaway."
+    ],
+    "violent": [
+      "Sometimes a door just needs a cuddle at high speed.",
+      "Hand me my handbag, dears. The heavy one."
+    ],
+    "sneaky": [
+      "Soft slippers, soft steps. I've been behind you for ten minutes, by the way.",
+      "Nobody notices an old lady. That's how I got the first six wallets."
+    ],
+    "social": [
+      "Oh, all right, we'll chat to them. I'll keep the rolling pin as a talking point.",
+      "I don't care for small talk, but I do love a distraction."
+    ],
+    "absurd": [
+      "It's silly, dear, and so was my third husband. Both had their uses.",
+      "What a daft idea. Let me fetch my good shoes."
+    ]
+  },
+  "rival": [
+    "{target}, sweetheart, put the camera down before I find it a new home.",
+    "Lovely energy, {target}. Like a kettle with nothing in it.",
+    "I've had hiccups more useful than you, {target}, bless your heart."
+  ],
+  "insult": [
+    "{target}, dear, that's a wonderful idea for somebody else's funeral.",
+    "Don't fret, {target}. Even a stopped clock gets to sit quietly.",
+    "You try your best, {target}. That's what worries me."
+  ],
+  "switch": [
+    "Oh, you do talk sweetly. All right, I'll put the crowbar away.",
+    "That's a proper argument, dear. Have a toffee. I'm with you.",
+    "Well now, you've changed an old lady's mind. Don't get used to it."
+  ],
+  "stay": [
+    "That's nice, dear. No.",
+    "I raised five children. You'll have to whine better than that.",
+    "Bless you for trying. Now hush."
+  ],
+  "excuse": [
+    "I'm old, dear. I forgot which one I'd promised, and then I didn't.",
+    "My finger slipped. It's slipped before, there was an inquest.",
+    "I had my fingers crossed under the knitting."
+  ]
+}

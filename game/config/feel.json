@@ -1,0 +1,28 @@
+{
+  "thinkMs": 600,
+  "gatherMs": 1500,
+  "line": {
+    "baseMs": 1300,
+    "perCharacterMs": 38
+  },
+  "chatterMs": 3200,
+  "vote": {
+    "playerMs": 900,
+    "keptMs": 1300,
+    "beforeFlakeMs": 2200,
+    "afterFlakeMs": 2600
+  },
+  "player": {
+    "speed": 92
+  },
+  "companion": {
+    "speed": 64,
+    "hurrySpeed": 104,
+    "wanderTiles": 4,
+    "followTiles": 6,
+    "pauseMinMs": 900,
+    "pauseMaxMs": 3200,
+    "stuckMs": 2000
+  },
+  "interactTiles": 2.2
+}

@@ -14,6 +14,8 @@ export const OPTION_IDS: readonly OptionId[] = ['A', 'B', 'C'];
 export interface Player {
   id: string;
   name: string;
+  /** What the others call them. */
+  short: string;
   stats: Stats;
 }
 
@@ -33,6 +35,8 @@ export interface TaskOption {
   text: string;
   stat: Stat;
   tags: Tag[];
+  /** Words that mean this option when the player types them. Used offline. */
+  keywords: string[];
 }
 
 export interface Task {

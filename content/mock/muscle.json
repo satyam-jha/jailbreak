@@ -1,0 +1,55 @@
+{
+  "idle": [
+    "I found a ladybird. Its name is Captain.",
+    "I hugged the vending machine. It gave me two crisps.",
+    "Do you think the door knows we don't like it?",
+    "I lifted my bed today. Then I made it. I'm very tidy."
+  ],
+  "argue": {
+    "clever": [
+      "Thinking makes my head hot, but okay. I'll carry the smart person.",
+      "This one has steps. I don't like steps. I'll do my best."
+    ],
+    "violent": [
+      "I could just move the problem. With my arms.",
+      "Let me lift it. If it can't be lifted, I'll ask it nicely, then lift it."
+    ],
+    "sneaky": [
+      "I'll be small. Watch. Am I small?",
+      "I can tiptoe. The floor doesn't like it, but I can."
+    ],
+    "social": [
+      "We should talk to them. Maybe they're just lonely.",
+      "I'll smile at them. My mum says it works from far away."
+    ],
+    "absurd": [
+      "It sounds fun. Do I get a hat?",
+      "I don't understand it, so nobody else will either. Good plan."
+    ]
+  },
+  "rival": [
+    "{target}, your soup made me cry. Not the good crying.",
+    "I tried to like {target}'s cooking. I tried so hard I needed to sit down.",
+    "{target} shouts at onions. The onions didn't do anything."
+  ],
+  "insult": [
+    "{target}, I believe in you. Just not about this.",
+    "That's a bad plan, {target}. I'm only saying it because we're friends.",
+    "{target}, when you talk I feel worried and I don't know why."
+  ],
+  "switch": [
+    "That was a nice way to say it. I'll carry your idea instead.",
+    "Okay! You looked very sure. I'm on your side now.",
+    "You're right. I'm sorry I was on the other one. Sorry, other one."
+  ],
+  "stay": [
+    "No thank you. I already picked mine up.",
+    "I like you, but my idea would be lonely.",
+    "I listened really hard and it's still no."
+  ],
+  "excuse": [
+    "The other option looked sad. Nobody was picking it.",
+    "I got the letters mixed up. They're all quite pointy.",
+    "I'm sorry. I panicked and lifted the wrong hand."
+  ]
+}

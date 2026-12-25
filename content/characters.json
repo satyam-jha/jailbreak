@@ -1,13 +1,14 @@
 {
   "players": [
-    { "id": "planner", "name": "Overthinking Omi", "stats": { "brawn": 1, "brains": 5, "sneak": 3, "charm": 2 } },
-    { "id": "bruiser", "name": "Gentle Goliath", "stats": { "brawn": 5, "brains": 1, "sneak": 2, "charm": 3 } },
-    { "id": "talker", "name": "Smooth Suri", "stats": { "brawn": 2, "brains": 2, "sneak": 3, "charm": 4 } }
+    { "id": "planner", "name": "Overthinking Omi", "short": "Omi", "stats": { "brawn": 1, "brains": 5, "sneak": 3, "charm": 2 } },
+    { "id": "bruiser", "name": "Gentle Goliath", "short": "Goliath", "stats": { "brawn": 5, "brains": 1, "sneak": 2, "charm": 3 } },
+    { "id": "talker", "name": "Smooth Suri", "short": "Suri", "stats": { "brawn": 2, "brains": 2, "sneak": 3, "charm": 4 } }
   ],
   "companions": [
     {
       "id": "chef",
       "name": "Chef Bhaji",
+      "short": "Bhaji",
       "stats": { "brawn": 3, "brains": 2, "sneak": 2, "charm": 4 },
       "reliability": "solid",
       "likes": ["social", "absurd"],
@@ -20,6 +21,7 @@
     {
       "id": "professor",
       "name": "Professor Maybe",
+      "short": "Professor",
       "stats": { "brawn": 1, "brains": 5, "sneak": 2, "charm": 2 },
       "reliability": "shaky",
       "likes": ["clever"],
@@ -32,6 +34,7 @@
     {
       "id": "granny",
       "name": "Granny Knuckles",
+      "short": "Granny",
       "stats": { "brawn": 4, "brains": 3, "sneak": 3, "charm": 3 },
       "reliability": "solid",
       "likes": ["violent", "clever"],
@@ -44,6 +47,7 @@
     {
       "id": "conspiracy",
       "name": "Tinfoil Tony",
+      "short": "Tony",
       "stats": { "brawn": 2, "brains": 3, "sneak": 4, "charm": 1 },
       "reliability": "chaos",
       "likes": ["sneaky", "absurd"],
@@ -56,6 +60,7 @@
     {
       "id": "influencer",
       "name": "Vlog Vicky",
+      "short": "Vicky",
       "stats": { "brawn": 1, "brains": 2, "sneak": 2, "charm": 5 },
       "reliability": "shaky",
       "likes": ["social", "absurd"],
@@ -68,6 +73,7 @@
     {
       "id": "sleeper",
       "name": "Sleepy Sam",
+      "short": "Sam",
       "stats": { "brawn": 3, "brains": 2, "sneak": 5, "charm": 1 },
       "reliability": "chaos",
       "likes": ["sneaky"],
@@ -80,6 +86,7 @@
     {
       "id": "lawyer",
       "name": "Almost-a-Lawyer Lee",
+      "short": "Lee",
       "stats": { "brawn": 1, "brains": 4, "sneak": 1, "charm": 4 },
       "reliability": "shaky",
       "likes": ["clever", "social"],
@@ -92,6 +99,7 @@
     {
       "id": "muscle",
       "name": "Tiny Tank",
+      "short": "Tank",
       "stats": { "brawn": 5, "brains": 1, "sneak": 1, "charm": 3 },
       "reliability": "solid",
       "likes": ["violent"],

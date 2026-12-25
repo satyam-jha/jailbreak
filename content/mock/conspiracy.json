@@ -1,0 +1,55 @@
+{
+  "idle": [
+    "Don't look up. That's when they count us.",
+    "The moon has a door. Ask yourself who has the key.",
+    "I wrapped my shoes in foil. You can't be too grounded.",
+    "That pigeon has been here longer than the warden. Think about it."
+  ],
+  "argue": {
+    "clever": [
+      "We outthink them. Pigeons have small brains and enormous filing cabinets.",
+      "It's logical. Which is suspicious. But I'll allow it."
+    ],
+    "violent": [
+      "Smash it! You can't bug what's in pieces.",
+      "Loud is good. They can't hear our thoughts over the banging."
+    ],
+    "sneaky": [
+      "Stay low, stay quiet, and don't coo at anything.",
+      "If they never see us, they can't put us in the bird database."
+    ],
+    "social": [
+      "Talk to them? Fine. But I'm giving a fake name to my fake name.",
+      "I don't trust talking. But they'll never expect me to agree to it."
+    ],
+    "absurd": [
+      "It's so stupid the pigeons have no file on it. That makes it perfect.",
+      "Finally, a plan they couldn't have planted. Nobody would admit to it."
+    ]
+  },
+  "rival": [
+    "{target} says 'allegedly' a lot for someone with no feathers.",
+    "Who sent you, {target}? And do they pay in breadcrumbs?",
+    "{target}'s briefcase coos. I've heard it."
+  ],
+  "insult": [
+    "{target}, blink twice if a bird wrote that for you.",
+    "Convenient plan, {target}. Convenient for WHOM?",
+    "I've seen {target} near a window ledge. Draw your own conclusions."
+  ],
+  "switch": [
+    "Wait. That actually lines up with my string board. I'm switching.",
+    "You've seen the pattern too. I'm with you. Don't tell the birds.",
+    "Okay, but if this is a trap, I'm haunting you first."
+  ],
+  "stay": [
+    "That's just what they'd want you to want me to think.",
+    "Nice try. Who taught you to say that? What did they eat?",
+    "No. My foil went warm when you said it."
+  ],
+  "excuse": [
+    "They swapped the ballots. I voted right, reality voted wrong.",
+    "A pigeon made eye contact with me. I had to change the pattern.",
+    "That wasn't me. That was my decoy. Good, isn't he?"
+  ]
+}

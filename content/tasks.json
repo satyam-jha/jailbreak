@@ -12,6 +12,11 @@
           "stat": "brains",
           "tags": [
             "clever"
+          ],
+          "keywords": [
+            "lock",
+            "spoon",
+            "pick"
           ]
         },
         {
@@ -21,6 +26,11 @@
           "stat": "brawn",
           "tags": [
             "violent"
+          ],
+          "keywords": [
+            "bend",
+            "bars",
+            "bar"
           ]
         },
         {
@@ -30,6 +40,13 @@
           "stat": "charm",
           "tags": [
             "absurd"
+          ],
+          "keywords": [
+            "haunted",
+            "ghost",
+            "ghosts",
+            "haunt",
+            "spooky"
           ]
         }
       ]
@@ -46,6 +63,12 @@
           "stat": "sneak",
           "tags": [
             "sneaky"
+          ],
+          "keywords": [
+            "queue",
+            "line",
+            "blend",
+            "lunch"
           ]
         },
         {
@@ -55,6 +78,11 @@
           "stat": "brawn",
           "tags": [
             "violent"
+          ],
+          "keywords": [
+            "fight",
+            "food",
+            "throw"
           ]
         },
         {
@@ -65,6 +93,11 @@
           "tags": [
             "social",
             "absurd"
+          ],
+          "keywords": [
+            "inspector",
+            "health",
+            "inspection"
           ]
         }
       ]
@@ -81,6 +114,14 @@
           "stat": "sneak",
           "tags": [
             "sneaky"
+          ],
+          "keywords": [
+            "nap",
+            "naps",
+            "lift",
+            "asleep",
+            "sleeping",
+            "sleeps"
           ]
         },
         {
@@ -90,6 +131,12 @@
           "stat": "charm",
           "tags": [
             "social"
+          ],
+          "keywords": [
+            "gossip",
+            "trade",
+            "rumour",
+            "rumor"
           ]
         },
         {
@@ -99,6 +146,11 @@
           "stat": "sneak",
           "tags": [
             "absurd"
+          ],
+          "keywords": [
+            "sock",
+            "socks",
+            "pile"
           ]
         }
       ]
@@ -115,6 +167,12 @@
           "stat": "brains",
           "tags": [
             "clever"
+          ],
+          "keywords": [
+            "pattern",
+            "walking",
+            "timing",
+            "route"
           ]
         },
         {
@@ -124,6 +182,11 @@
           "stat": "brawn",
           "tags": [
             "violent"
+          ],
+          "keywords": [
+            "dash",
+            "run",
+            "sprint"
           ]
         },
         {
@@ -133,6 +196,11 @@
           "stat": "charm",
           "tags": [
             "absurd"
+          ],
+          "keywords": [
+            "bark",
+            "barking",
+            "woof"
           ]
         }
       ]
@@ -149,6 +217,12 @@
           "stat": "brains",
           "tags": [
             "clever"
+          ],
+          "keywords": [
+            "cable",
+            "wire",
+            "pull",
+            "unplug"
           ]
         },
         {
@@ -158,6 +232,11 @@
           "stat": "brawn",
           "tags": [
             "violent"
+          ],
+          "keywords": [
+            "fuse",
+            "smash",
+            "box"
           ]
         },
         {
@@ -168,6 +247,13 @@
           "tags": [
             "social",
             "absurd"
+          ],
+          "keywords": [
+            "musical",
+            "sing",
+            "singing",
+            "song",
+            "dance"
           ]
         }
       ]
@@ -184,6 +270,11 @@
           "stat": "sneak",
           "tags": [
             "sneaky"
+          ],
+          "keywords": [
+            "vent",
+            "crawl",
+            "duct"
           ]
         },
         {
@@ -193,6 +284,11 @@
           "stat": "charm",
           "tags": [
             "social"
+          ],
+          "keywords": [
+            "phone",
+            "call",
+            "boss"
           ]
         },
         {
@@ -202,6 +298,10 @@
           "stat": "brains",
           "tags": [
             "absurd"
+          ],
+          "keywords": [
+            "chair",
+            "swap"
           ]
         }
       ]
@@ -219,6 +319,11 @@
         "stat": "sneak",
         "tags": [
           "sneaky"
+        ],
+        "keywords": [
+          "van",
+          "delivery",
+          "hide"
         ]
       },
       {
@@ -228,6 +333,12 @@
         "stat": "brawn",
         "tags": [
           "violent"
+        ],
+        "keywords": [
+          "ram",
+          "lorry",
+          "truck",
+          "bin"
         ]
       },
       {
@@ -238,6 +349,12 @@
         "tags": [
           "social",
           "absurd"
+        ],
+        "keywords": [
+          "wedding",
+          "bride",
+          "groom",
+          "marry"
         ]
       }
     ]

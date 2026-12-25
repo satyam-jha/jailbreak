@@ -1,0 +1,55 @@
+{
+  "idle": [
+    "Day forty: the lighting in here is a human rights issue.",
+    "Say hi to my followers! There aren't any. They took my phone.",
+    "I'm rebranding. Less 'convict', more 'long-stay guest'.",
+    "If nobody filmed it, did I even get arrested?"
+  ],
+  "argue": {
+    "clever": [
+      "Okay, smart plan, very 'five things guards hate'. I'd watch it.",
+      "It's giving documentary. Awards season. Let's be clever."
+    ],
+    "violent": [
+      "Action sequence! Someone gets the slow-mo, preferably of me.",
+      "It's loud, it's messy, it's a thumbnail. Go."
+    ],
+    "sneaky": [
+      "Ugh, nobody can see us being amazing. But fine, moody low light.",
+      "Sneaking has zero views, but I suppose that's the point."
+    ],
+    "social": [
+      "Leave the talking to me. I once sold a candle to a fire alarm.",
+      "People love me for up to sixty seconds. That's all we need."
+    ],
+    "absurd": [
+      "This is unhinged and I need it on my page immediately.",
+      "The twist! The outfits! This plan goes viral or we go viral trying."
+    ]
+  },
+  "rival": [
+    "{target} is a loading screen with shoes.",
+    "I've had buffering with more personality than {target}.",
+    "{target}, you're the 'skip ad' button of people."
+  ],
+  "insult": [
+    "One star, {target}. Would not follow into a corridor again.",
+    "{target}, that idea has the reach of a wet leaflet.",
+    "Not to be rude, {target}, but your plan is all intro and no content."
+  ],
+  "switch": [
+    "Okay, plot twist, I love it. Changing my pick!",
+    "You sold that. I'm in. Tag me.",
+    "Wait, that has a better ending. Switching sides, keep rolling."
+  ],
+  "stay": [
+    "Mmm, no. That pitch lost me in the first three seconds.",
+    "I'm going to like that comment and then ignore it.",
+    "Hard pass. The storyline is flat."
+  ],
+  "excuse": [
+    "The betrayal arc tested really well with audiences.",
+    "I pivoted. It's called growth.",
+    "I said that for the trailer. This is the actual episode."
+  ]
+}

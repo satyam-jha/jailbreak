@@ -1,0 +1,310 @@
+{
+  "tiles.rooms": {
+    "file": "tiles/rooms.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      16,
+      16
+    ]
+  },
+  "prop.marker": {
+    "file": "tiles/marker.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.planner.sheet": {
+    "file": "characters/planner.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.planner.portrait": {
+    "file": "portraits/planner.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.bruiser.sheet": {
+    "file": "characters/bruiser.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.bruiser.portrait": {
+    "file": "portraits/bruiser.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.talker.sheet": {
+    "file": "characters/talker.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.talker.portrait": {
+    "file": "portraits/talker.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.chef.sheet": {
+    "file": "characters/chef.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.chef.portrait": {
+    "file": "portraits/chef.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.professor.sheet": {
+    "file": "characters/professor.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.professor.portrait": {
+    "file": "portraits/professor.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.granny.sheet": {
+    "file": "characters/granny.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.granny.portrait": {
+    "file": "portraits/granny.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.conspiracy.sheet": {
+    "file": "characters/conspiracy.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.conspiracy.portrait": {
+    "file": "portraits/conspiracy.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.influencer.sheet": {
+    "file": "characters/influencer.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.influencer.portrait": {
+    "file": "portraits/influencer.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.sleeper.sheet": {
+    "file": "characters/sleeper.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.sleeper.portrait": {
+    "file": "portraits/sleeper.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.lawyer.sheet": {
+    "file": "characters/lawyer.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.lawyer.portrait": {
+    "file": "portraits/lawyer.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "char.muscle.sheet": {
+    "file": "characters/muscle.png",
+    "source": "placeholder",
+    "licence": "own work",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "char.muscle.portrait": {
+    "file": "portraits/muscle.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "mood.happy": {
+    "file": "moods/happy.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "mood.angry": {
+    "file": "moods/angry.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "mood.suspicious": {
+    "file": "moods/suspicious.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "mood.scared": {
+    "file": "moods/scared.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "mood.smug": {
+    "file": "moods/smug.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "mood.sleepy": {
+    "file": "moods/sleepy.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.lucky_sock": {
+    "file": "powerups/lucky_sock.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.extra_pudding": {
+    "file": "powerups/extra_pudding.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.protein_soap": {
+    "file": "powerups/protein_soap.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.stolen_crossword": {
+    "file": "powerups/stolen_crossword.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.quiet_slippers": {
+    "file": "powerups/quiet_slippers.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.fake_moustache": {
+    "file": "powerups/fake_moustache.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.friendship_bracelet": {
+    "file": "powerups/friendship_bracelet.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.master_spoon": {
+    "file": "powerups/master_spoon.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.golden_shoes": {
+    "file": "powerups/golden_shoes.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.energy_drink": {
+    "file": "powerups/energy_drink.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.guards_radio": {
+    "file": "powerups/guards_radio.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "powerup.truth_serum": {
+    "file": "powerups/truth_serum.png",
+    "source": "placeholder",
+    "licence": "own work"
+  },
+  "music_sneak_loop": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "music_chase_loop": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "sfx_click": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "sfx_pick": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "sfx_powerup": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "sfx_catch": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "sfx_success": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "sfx_fail": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "sfx_alarm": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  },
+  "sfx_cell_door": {
+    "file": null,
+    "source": "missing",
+    "licence": ""
+  }
+}

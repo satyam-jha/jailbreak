@@ -1,0 +1,55 @@
+{
+  "idle": [
+    "Zzz... no, officer, the spoon was already bent.",
+    "I'm not asleep. I'm just closed.",
+    "Wake me when we're outside. Or for pudding.",
+    "I had a dream you asked me something. I said no."
+  ],
+  "argue": {
+    "clever": [
+      "Smart plan. Less running. I'm for anything with... less... running.",
+      "Let the brain do it. Mine's on standby, use someone else's."
+    ],
+    "violent": [
+      "So loud. But then it'd be over, and I could lie down.",
+      "Fine, smash it. I'll nap on the rubble."
+    ],
+    "sneaky": [
+      "Tiptoe. It's basically sleepwalking, and I'm a professional.",
+      "Quiet plan. Quiet is my favourite volume."
+    ],
+    "social": [
+      "Someone talk to them. My mouth's still asleep.",
+      "Chat them into a coma. It works on me."
+    ],
+    "absurd": [
+      "I've dreamed weirder. That one ended fine, except for the geese.",
+      "Sure. I'm not certain any of this is real anyway."
+    ]
+  },
+  "rival": [
+    "Every time {target} talks, my eyelids file for overtime.",
+    "{target}, your lectures are why I sleep standing up.",
+    "I counted {target}'s good ideas to fall asleep. Stayed wide awake at zero."
+  ],
+  "insult": [
+    "{target}, I've had naps with more structure than that.",
+    "That's a snooze button of a plan, {target}. I'd know.",
+    "Mm? Oh, {target} was talking. I thought it was the pipes."
+  ],
+  "switch": [
+    "Huh? Oh. Yeah, that one. I just woke up and it sounds better.",
+    "I slept on it. Just now. You're right.",
+    "Fine, I'll switch. Stop being so... awake at me."
+  ],
+  "stay": [
+    "Zzz... what? No.",
+    "I heard all of that and I'm rolling over.",
+    "Too many words. Keeping mine."
+  ],
+  "excuse": [
+    "I was asleep. My hand has its own schedule.",
+    "I voted in the dream. Did this one count too?",
+    "I yawned and they wrote it down."
+  ]
+}

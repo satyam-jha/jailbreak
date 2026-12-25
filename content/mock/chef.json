@@ -1,0 +1,55 @@
+{
+  "idle": [
+    "I once made soup so good the guards cried. Then they took the recipe.",
+    "Never trust a prison that boils its rice for an hour.",
+    "I'm marinating. Come back in ten minutes.",
+    "Someone here put ketchup on my biryani. I know who. I'm waiting."
+  ],
+  "argue": {
+    "clever": [
+      "Slow and precise, like a good stock. Let's do it the clever way.",
+      "A careful plan is a proper recipe. Follow the steps and nobody burns."
+    ],
+    "violent": [
+      "Fine. Sometimes you have to pound the dough.",
+      "I hate a messy kitchen, but this one needs a hot pan and no patience."
+    ],
+    "sneaky": [
+      "Quiet as a soufflé. One loud noise and the whole thing collapses.",
+      "We slip through like garlic: nobody sees it, everybody smells it later."
+    ],
+    "social": [
+      "Feed people a good story and they'll swallow anything. I vote we talk.",
+      "Charm is butter. Put it on everything."
+    ],
+    "absurd": [
+      "It's a ridiculous dish, and that is exactly why nobody will send it back.",
+      "Mango on pizza sounded mad too. Trust the strange recipe!"
+    ]
+  },
+  "rival": [
+    "{target}, you season things by dropping them.",
+    "{target}, I have met boiled potatoes with more ideas than you.",
+    "I wouldn't let {target} stir a cup of tea unsupervised."
+  ],
+  "insult": [
+    "{target}, that plan is undercooked and you served it anyway.",
+    "{target} has the judgement of a microwave fish curry.",
+    "I've scraped better ideas than {target}'s off a baking tray."
+  ],
+  "switch": [
+    "Hmm. I tasted that argument, and it needs nothing. I'm in.",
+    "Fine! It smells right. I'm changing my order.",
+    "You had me at the second serving. Switch me over."
+  ],
+  "stay": [
+    "No. You can't microwave an opinion and call it dinner.",
+    "That argument has no salt. I'm staying where I am.",
+    "I've heard better pitches from the soup."
+  ],
+  "excuse": [
+    "I smelled burning and panicked. It was my conscience.",
+    "My vote was a tasting portion. Portions change.",
+    "Somebody insulted my dal. I voted with my heart."
+  ]
+}

@@ -16,7 +16,7 @@ const balance: Balance = {
 };
 const stats = (brains: number): Stats => ({ brawn: 1, brains, sneak: 1, charm: 1 });
 const plan = (type: OptionType, brains: number, extra: Partial<ResolveInput> = {}): ResolveInput => ({
-  option: { id: 'A', type, text: '', stat: 'brains', tags: ['clever'] },
+  option: { id: 'A', type, text: '', stat: 'brains', tags: ['clever'], keywords: [] },
   backers: [{ id: 'player', stats: stats(brains) }],
   rollBonus: 0,
   hasReroll: false,

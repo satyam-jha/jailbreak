@@ -1,0 +1,55 @@
+{
+  "idle": [
+    "I passed the bar. I walked right past it, every morning.",
+    "Anything you say may be used to fill an awkward silence.",
+    "I'm not a lawyer, but I have been in the same room as several verdicts.",
+    "Sign here. It's nothing. Don't read it."
+  ],
+  "argue": {
+    "clever": [
+      "I submit that thinking first is legally distinct from what we usually do.",
+      "A technically sound plan, and I'm the best kind of technically."
+    ],
+    "violent": [
+      "I must advise against it. Off the record, swing hard.",
+      "Property damage is only a crime if somebody itemises it. I'll allow it."
+    ],
+    "sneaky": [
+      "No witnesses, no case. The defence rests, quietly.",
+      "If we're never seen, I can truthfully say we were never seen."
+    ],
+    "social": [
+      "Let me talk to them. I bill by the lie.",
+      "A verbal agreement isn't worth the paper it's written on. Perfect for us."
+    ],
+    "absurd": [
+      "There is no law against it, because nobody thought they'd need one.",
+      "I'd love to hear the prosecution describe this out loud."
+    ]
+  },
+  "rival": [
+    "{target}, you're charged with reckless knitting and grievous sweetness.",
+    "Let the record show that {target} is winking at a crowbar.",
+    "Objection to {target}, generally, and as a lifestyle."
+  ],
+  "insult": [
+    "{target}, I find you guilty of thinking without a licence.",
+    "That plan is a breach of common sense, {target}, and I'd like damages.",
+    "I'd cross-examine {target}, but there's nothing in there to cross."
+  ],
+  "switch": [
+    "Compelling. I'll settle. Put me down for yours.",
+    "I find in your favour, subject to terms I'll invent later.",
+    "No further questions. I'm changing my plea."
+  ],
+  "stay": [
+    "Overruled.",
+    "Your argument is inadmissible, mostly because I heard it.",
+    "I'd need that in writing, notarised, and better."
+  ],
+  "excuse": [
+    "I said I'd vote for it. I never said when, or in which universe.",
+    "Clause nine: promises are void if I don't feel like it.",
+    "That was a non-binding vibe, your honour."
+  ]
+}

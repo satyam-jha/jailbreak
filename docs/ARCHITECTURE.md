@@ -1,6 +1,6 @@
 # Jailbreak: architecture plan
 
-Status: accepted 26 Dec 2026. Milestones 1 and 2 are built.
+Status: accepted 26 Dec 2026. Milestones 1 to 3 are built.
 
 This is a brand-new game. No code, content, names or art come from the old Godot project.
 
@@ -77,7 +77,7 @@ jailbreak/
     config/balance.json  all tuning numbers
     config/env.json      server URL and ai_mode: mock | live
     config/rooms.json    room layouts as text grids
-    src/core/  src/ai/  src/world/  src/ui/
+    src/core/  src/ai/  src/app/  src/world/  src/ui/
     src/api/             types generated from the server
     public/assets/       art, audio, manifest.json
     tools/               placeholder generator, balance simulator
@@ -226,7 +226,7 @@ Sheet layout: 4 columns (frames) by 8 rows (idle and walk, each in 4 directions)
 
    Changing it is one block in `balance.json`.
 
-   Also watch how often the player gets their way: with the spec's 35% switching chance, three messages for the same option win the vote 95% of the time. That leaves few votes where a broken promise changes the plan. Judge this by playing in milestone 3.
+   Also watch how often the player gets their way: with the spec's 35% switching chance, three messages for the same option win the vote 95% of the time. That leaves few votes where a broken promise changes the plan. Measured in milestone 3 over 3,000 offline runs per row, always arguing for the risky plan: more than half of votes include a flake, but a flake changes which plan wins in 21% of votes with no messages, 12% with one and 7% with three.
 
 2. **Rules the spec leaves open.** Built this way:
    - Master Spoon rerolls the first result that isn't a success, messy included.
