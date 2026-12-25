@@ -2,9 +2,9 @@
 
 A funny top-down 2D jail-escape game with AI companions who break their promises.
 
-**Status:** milestone 4 of 6. A full run is playable offline with canned lines, or live with Claude
-writing the crew's dialogue. The live path is tested against a stand-in for Claude, not yet against
-Claude itself. Art is placeholder and there is no sound yet.
+**Status:** milestone 4 of 6. A full run is playable offline with canned lines, or live with Gemini or
+Claude writing the crew's dialogue. The live path is tested against stand-ins, not yet with a real reply
+from either. Art is placeholder and there is no sound yet.
 
 ## Set up
 
@@ -37,11 +37,19 @@ seed and every choice made, which `replayRun` in `src/core/run.ts` can play back
 
 ## Play with live companions
 
-The server is the only part that talks to Claude. Give it a way to sign in, once:
+The server is the only part that talks to an AI service. Set it up once:
 
-- `ant auth login`, which opens the browser and creates no key
-  ([install the ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)), or
-- copy `server/.env.example` to `server/.env` and set `AI_API_KEY`.
+```bash
+cp server/.env.example server/.env
+```
+
+`AI_MODEL` in that file picks who writes the lines:
+
+- **Gemini** (`gemini-3.5-flash-lite`) has a free tier. Create a key at
+  [aistudio.google.com/api-keys](https://aistudio.google.com/api-keys) and set `GEMINI_API_KEY`. On the
+  free tier, Google uses what players type to improve its products.
+- **Claude** (`claude-haiku-5-5`) is paid. Set `AI_API_KEY`, or run `ant auth login`, which opens the
+  browser and creates no key ([install the ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)).
 
 Start the server:
 
@@ -95,7 +103,7 @@ npm --prefix game run placeholders
 |---|---|
 | `content/` | Characters, tasks, power-ups and canned lines, shared by game and server |
 | `game/` | The browser game: `src/core` rules, `src/ai` brains, `src/app` pacing, input and sound, `src/world` Phaser, `src/ui` React |
-| `server/` | FastAPI server, the only part that calls Claude |
+| `server/` | FastAPI server, the only part that calls Gemini or Claude |
 | `desktop/` | Electron wrapper (milestone 6) |
 | `docs/` | Build spec and architecture plan |
 

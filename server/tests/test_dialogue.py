@@ -13,7 +13,7 @@ from app.content import COMPANIONS, PERSONAS, ROOT, TASKS
 from app.drafts import shorten
 from app.main import app, get_provider
 from app.prompts import SYSTEM
-from app.provider import Provider
+from app.provider import Claude
 from tests.fake_claude import data_in, message, play_along, provider
 
 SESSION = "3f0c1f1e-8d5a-4a7e-9a55-0d8f1f7c2b11"
@@ -304,7 +304,7 @@ def test_no_credentials_becomes_502(
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://127.0.0.1:9")
-    app.dependency_overrides[get_provider] = lambda: Provider()
+    app.dependency_overrides[get_provider] = lambda: Claude("claude-haiku-5-5")
     assert client.post("/v1/huddle", json=REACTION).status_code == 502
     assert "no Claude credentials" in caplog.text
 

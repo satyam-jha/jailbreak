@@ -1,6 +1,6 @@
 # Jailbreak: architecture plan
 
-Status: accepted 26 Dec 2026. Milestones 1 to 4 are built. No call to the real Claude has been made yet.
+Status: accepted 26 Dec 2026. Milestones 1 to 4 are built. No real AI reply has been used yet.
 
 This is a brand-new game. No code, content, names or art come from the old Godot project.
 
@@ -10,7 +10,7 @@ The "Jailbreak game base version build spec" still defines the rules, content, A
 
 - **Game:** a browser game in TypeScript. Phaser draws the walkable rooms; React draws the chat, voting and cards.
 - **AI server:** a small Python FastAPI app that stores no game state. It turns "crew + task + what the player said" into dialogue and stated promises.
-- **AI companions:** one Claude call writes the whole group's reaction. There are no autonomous agents, tools or loops.
+- **AI companions:** one AI call writes the whole group's reaction. There are no autonomous agents, tools or loops.
 - **Desktop:** the same browser build wrapped in Electron for macOS and Windows.
 - **Offline first:** the whole game works with canned dialogue before any AI is connected.
 
@@ -28,7 +28,7 @@ Versions are the latest published on 26 Dec 2026. Lockfiles will pin them.
 | Full-run tests | Playwright | Plays the real game in Chrome, Firefox and WebKit (Safari's engine) |
 | Desktop | Electron 45 with electron-builder | Same browser engine on both systems |
 | Server | Python 3.12+, FastAPI, Pydantic 2 | Named in the spec |
-| AI | Official `anthropic` SDK, `claude-haiku-5-5` set by `AI_MODEL` | Fast and cheap enough for short comic dialogue |
+| AI | Gemini (`gemini-3.5-flash-lite`) or Claude (`claude-haiku-5-5`), picked by `AI_MODEL` | Gemini has a free tier for development. Claude is the paid choice. Prompts, checks and fallback are shared |
 | Python tooling | `uv`, `pytest`, `ruff` | Reproducible installs |
 
 **Tools needed:** Node 26 LTS, and `uv`, which also installs the right Python.
@@ -56,13 +56,13 @@ FastAPI server (no game state)
   schemas -> prompts -> provider -> validate/repair -> response
               |
               v
-Claude API (the key exists only here)
+Gemini or Claude API (the keys exist only here)
 ```
 
 Three boundaries matter:
 
 1. **`core/` imports nothing visual.** A test can play a whole run in milliseconds. A lint rule enforces this.
-2. **The rest of the game only knows `Brain`.** It can't tell whether a line came from Claude or a file.
+2. **The rest of the game only knows `Brain`.** It can't tell whether a line came from an AI or a file.
 3. **The server only returns words and stated promises.** It is never told about flake chances, dice or heat, so it can't leak them.
 
 ### Folder layout
@@ -120,24 +120,24 @@ The world is drawn at 640 × 360 and scaled with nearest-neighbour filtering. Re
 
 One run seed feeds separate named streams: draft, tasks, opening stances, votes, dice, power-ups and mock dialogue. With one shared stream, a mock fallback would use up extra numbers and change later dice rolls. `Math.random` is banned in `core/`.
 
-A seed alone can't replay a live run, because Claude's replies vary. Each run also keeps a log of player inputs and brain replies. Seed plus log reproduces any bug.
+A seed alone can't replay a live run, because AI replies vary. Each run also keeps a log of player inputs and brain replies. Seed plus log reproduces any bug.
 
 ## 4. How the AI companions work
 
 ### One director call, not four agents
 
-Each round makes one request in which Claude writes all four characters. Four separate agents would cost about four times as much, take longer, and struggle to interrupt and insult each other. Each companion's individuality comes from their persona, current stance, rival and history.
+Each round makes one request in which the AI writes all four characters. Four separate agents would cost about four times as much, take longer, and struggle to interrupt and insult each other. Each companion's individuality comes from their persona, current stance, rival and history.
 
 ### Who decides what
 
 | Decision | Decided by |
 |---|---|
 | Opening choice | Game: likes, dislikes and seeded noise |
-| Dialogue and mood | Claude |
-| Whether an argument persuades someone, and conviction 1–3 | Claude, validated by the server |
+| Dialogue and mood | AI |
+| Whether an argument persuades someone, and conviction 1–3 | AI, validated by the server |
 | Whether they break the promise | Game |
 | Votes, ties, dice, heat, power-ups | Game |
-| Excuse for a broken promise | Claude, after the game has decided it |
+| Excuse for a broken promise | AI, after the game has decided it |
 
 ### One round
 
@@ -146,13 +146,13 @@ Each round makes one request in which Claude writes all four characters. Four se
 3. The server validates the request, then builds the prompt:
    - **System prompt, identical for every request:** comedy and safety rules, all 8 personas, all 7 tasks. This can be cached across all players.
    - **User message:** who is in this crew, stances, history, and the player's words as clearly labelled JSON data.
-4. Claude replies through structured outputs.
+4. The AI replies through structured outputs.
 5. The server checks and repairs the reply, then returns it.
 6. The game plays the lines one at a time and updates the badges.
 
 ### Making replies reliable
 
-- **Stances come before lines in the model's schema.** Claude commits to who changes their mind, then writes dialogue to match.
+- **Stances come before lines in the model's schema.** The AI commits to who changes their mind, then writes dialogue to match.
 - **Stances are a list in the model's schema.** Structured outputs can't express a map with changing keys. The server converts it to the map in the spec.
 - **The server checks what the schema can't.** Structured outputs don't enforce text length, number ranges or list sizes. The server also checks that every speaker is in the crew, and compares fixed values case-insensitively.
 - **Small faults are repaired without another call:**

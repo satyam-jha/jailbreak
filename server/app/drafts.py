@@ -1,4 +1,4 @@
-"""What Claude is asked to return, and the checks that turn it into a reply for the game.
+"""What the AI is asked to return, and the checks that turn it into a reply for the game.
 
 Structured outputs fix the shape but not text length, list size or who is in the crew.
 Small faults are repaired here. Anything worse raises BadDraft, and the game uses canned lines.
@@ -52,7 +52,7 @@ class LineDraft(BaseModel):
 
 
 class HuddleDraft(BaseModel):
-    """Stances come first, so Claude settles who is persuaded before writing what they say."""
+    """Stances come first, so who is persuaded is settled before writing what they say."""
 
     stances: list[StanceDraft]
     lines: list[LineDraft]

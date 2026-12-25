@@ -10,7 +10,7 @@ from typing import Any
 import anthropic
 import httpx2
 
-from app.provider import Provider
+from app.provider import Claude
 
 
 def message(content: str, stop_reason: str = "end_turn") -> dict[str, Any]:
@@ -29,7 +29,7 @@ def message(content: str, stop_reason: str = "end_turn") -> dict[str, Any]:
     }
 
 
-def provider(answer: Callable[[dict[str, Any]], Any]) -> Provider:
+def provider(answer: Callable[[dict[str, Any]], Any]) -> Claude:
     """`answer` gets the request body and returns a response, a message or a draft to send."""
 
     async def handle(request: httpx2.Request) -> httpx2.Response:
@@ -48,11 +48,11 @@ def provider(answer: Callable[[dict[str, Any]], Any]) -> Provider:
         max_retries=0,
         http_client=anthropic.DefaultAsyncHttpxClient(transport=httpx2.MockTransport(handle)),
     )
-    return Provider(client)
+    return Claude("claude-haiku-5-5", client)
 
 
 def data_in(body: dict[str, Any]) -> dict[str, Any]:
-    text = body["messages"][0]["content"]
+    text = body["messages"][0]["content"] if "messages" in body else body["input"]
     return json.loads(text.split("<huddle>\n")[1].split("\n</huddle>")[0])
 
 

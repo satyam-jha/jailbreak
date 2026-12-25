@@ -17,7 +17,7 @@ export interface LiveOptions {
 
 const MOODS: readonly string[] = ['happy', 'angry', 'suspicious', 'scared', 'smug', 'sleepy'];
 
-/** Asks the server, where Claude writes the crew's words. Any problem means canned lines instead. */
+/** Asks the server, where an AI writes the crew's words. Any problem means canned lines instead. */
 export class LiveBrain implements Brain {
   readonly #options: LiveOptions;
 

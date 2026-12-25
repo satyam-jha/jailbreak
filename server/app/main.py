@@ -1,5 +1,7 @@
 import logging
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
@@ -11,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.drafts import BadDraft, ExcusesDraft, HuddleDraft, finish_excuses, finish_huddle
 from app.limits import check_limits
 from app.prompts import excuses_prompt, huddle_prompt
-from app.provider import NoReply, Provider
+from app.provider import NoReply, Provider, choose_provider
 from app.schemas import ExcusesReply, ExcusesRequest, HuddleReply, HuddleRequest
 
 load_dotenv(Path(__file__).parents[1] / ".env")
@@ -24,18 +26,26 @@ if not log.handlers:
 # The dev server and the finished build, on this machine.
 LOCAL_GAME = "http://localhost:5173,http://localhost:4173"
 
-app = FastAPI(title="Jailbreak dialogue server")
+
+@lru_cache
+def get_provider() -> Provider:
+    return choose_provider()
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    # A wrong AI_MODEL stops the server here, not in the middle of a game.
+    log.info("Companions are written by %s", get_provider().model)
+    yield
+
+
+app = FastAPI(title="Jailbreak dialogue server", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=(os.environ.get("ALLOWED_ORIGINS") or LOCAL_GAME).split(","),
     allow_methods=["GET", "POST"],
     allow_headers=["content-type"],
 )
-
-
-@lru_cache
-def get_provider() -> Provider:
-    return Provider()
 
 
 ProviderDep = Annotated[Provider, Depends(get_provider)]
