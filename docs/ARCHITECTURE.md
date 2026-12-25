@@ -1,6 +1,6 @@
 # Jailbreak: architecture plan
 
-Status: accepted 26 Dec 2026. Milestones 1 to 3 are built.
+Status: accepted 26 Dec 2026. Milestones 1 to 4 are built. No call to the real Claude has been made yet.
 
 This is a brand-new game. No code, content, names or art come from the old Godot project.
 
@@ -84,7 +84,7 @@ jailbreak/
     tests/
   desktop/               Electron wrapper
   server/
-    app/                 main, schemas, prompts, provider, limits
+    app/                 main, schemas, content, prompts, provider, drafts, limits
     personas/            one file per companion
     tests/
     .env.example

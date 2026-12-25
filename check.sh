@@ -24,10 +24,11 @@ start game-typecheck npm --prefix game run typecheck
 start game-lint npm --prefix game run lint
 start game-unit npm --prefix game test
 start game-build npm --prefix game run build
+start game-api-types npm --prefix game run api-types -- --check
 start server-lint uv run --directory server ruff check .
 start server-tests uv run --directory server pytest -q
 wait
-report game-typecheck game-lint game-unit game-build server-lint server-tests
+report game-typecheck game-lint game-unit game-build game-api-types server-lint server-tests
 
 if [ "$(cat "$logs/game-build.code")" = 0 ]; then
   start game-browser npm --prefix game run test:browser

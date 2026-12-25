@@ -5,8 +5,8 @@ import { expect } from '@playwright/test';
 
 export const playerAt = (page: Page) => page.locator('canvas').getAttribute('data-player');
 
-export async function startRun(page: Page, seed: number): Promise<void> {
-  await page.goto(`/?seed=${seed}`);
+export async function startRun(page: Page, seed: number, ai = 'mock'): Promise<void> {
+  await page.goto(`/?seed=${seed}&ai=${ai}`);
   await page.getByRole('button', { name: 'Start a breakout' }).click();
   await page.locator('.card').first().click();
   for (let picked = 1; picked <= 4; picked++) {

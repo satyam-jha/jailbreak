@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Stateless dialogue server for Jailbreak"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.25.0",
     "fastapi>=0.168.5",
+    "python-dotenv>=1.2.4",
     "uvicorn>=0.58.0",
 ]
 

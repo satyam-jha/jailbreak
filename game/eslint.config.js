@@ -13,7 +13,7 @@ export default tseslint.config(
         {
           patterns: [
             { group: ['phaser', 'phaser/*', 'react', 'react/*', 'react-dom', 'react-dom/*'], message: outsideCore },
-            { regex: '(^|/)(ai|api|ui|world)(/|$)', message: outsideCore },
+            { regex: '(^|/)(ai|api|app|ui|world|assets|data)(\\.ts|/|$)', message: outsideCore },
           ],
         },
       ],

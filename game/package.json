@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:browser": "playwright test",
     "simulate": "node tools/simulate.ts",
-    "placeholders": "node tools/make-placeholders.ts"
+    "placeholders": "node tools/make-placeholders.ts",
+    "api-types": "uv run --directory ../server python -m app.openapi > node_modules/.openapi.json && openapi-typescript node_modules/.openapi.json -o src/api/types.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
@@ -31,10 +32,16 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^10.17.0",
+    "openapi-typescript": "^7.13.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

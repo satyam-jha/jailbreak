@@ -2,8 +2,9 @@
 
 A funny top-down 2D jail-escape game with AI companions who break their promises.
 
-**Status:** milestone 3 of 6. A full run is playable offline, with canned lines and placeholder art.
-There is no sound yet, and the crew isn't connected to Claude yet.
+**Status:** milestone 4 of 6. A full run is playable offline with canned lines, or live with Claude
+writing the crew's dialogue. The live path is tested against a stand-in for Claude, not yet against
+Claude itself. Art is placeholder and there is no sound yet.
 
 ## Set up
 
@@ -34,12 +35,34 @@ Every roll comes from the run's seed, which the end screen shows. Add `?seed=123
 play a particular one. The browser keeps the last run in `localStorage` under `jailbreak.lastRun`: its
 seed and every choice made, which `replayRun` in `src/core/run.ts` can play back.
 
-## Run the AI server
+## Play with live companions
 
-The game doesn't use it yet. It only answers `GET /health` for now.
+The server is the only part that talks to Claude. Give it a way to sign in, once:
+
+- `ant auth login`, which opens the browser and creates no key
+  ([install the ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)), or
+- copy `server/.env.example` to `server/.env` and set `AI_API_KEY`.
+
+Start the server:
 
 ```bash
 uv run --directory server uvicorn app.main:app --port 8000
+```
+
+Then open http://localhost:5173/?ai=live. To make live the default, set `ai_mode` to `live` in
+`game/config/env.json`.
+
+If the server is off, slow or gets an unusable reply, that round uses canned lines and the game carries
+on. The browser console and the server log say why. The server also logs the tokens used by each call;
+lines with the same `session` belong to the same run.
+
+## After changing the server's API
+
+`server/app/schemas.py` defines it. This regenerates the game's types, and `./check.sh` fails if you
+forget:
+
+```bash
+npm --prefix game run api-types
 ```
 
 ## Run every check
