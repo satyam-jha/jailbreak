@@ -220,8 +220,8 @@ Sheet layout: 4 columns (frames) by 8 rows (idle and walk, each in 4 directions)
    | Difficulty (safe / risky / absurd) | Random choices, silent | Good choices, 3 messages |
    |---|---|---|
    | 7 / 8 / 9 (spec) | 90% win | 97% win |
-   | 8 / 9 / 10 (current) | 70% | 88% |
-   | 9 / 10 / 11 | 46% | 68% |
+   | 8 / 9 / 10 | 70% | 88% |
+   | 9 / 10 / 11 (current) | 46% | 68% |
    | 10 / 11 / 12 | 22% | 43% |
 
    Changing it is one block in `balance.json`.

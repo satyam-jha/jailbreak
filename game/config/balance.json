@@ -15,9 +15,9 @@
     "maxPerVote": 2
   },
   "options": {
-    "safe": { "difficulty": 8, "heatOnSuccess": 0 },
-    "risky": { "difficulty": 9, "heatOnSuccess": -1 },
-    "absurd": { "difficulty": 10, "heatOnSuccess": -2 }
+    "safe": { "difficulty": 9, "heatOnSuccess": 0 },
+    "risky": { "difficulty": 10, "heatOnSuccess": -1 },
+    "absurd": { "difficulty": 11, "heatOnSuccess": -2 }
   },
   "results": { "messyMaxMiss": 2, "heatOnMessy": 1, "heatOnFail": 2 },
   "powerupOffer": { "normal": 4, "catch": 1 },

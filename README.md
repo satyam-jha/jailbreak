@@ -49,7 +49,7 @@ Plays thousands of offline runs and prints the win rates. Add three numbers to t
 difficulties for safe, risky and absurd plans.
 
 ```bash
-npm --prefix game run simulate -- 9 10 11
+npm --prefix game run simulate -- 8 9 10
 ```
 
 ## Layout
