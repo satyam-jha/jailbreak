@@ -2,7 +2,8 @@
 
 A funny top-down 2D jail-escape game with AI companions who break their promises.
 
-**Status:** milestone 1 of 6. The project runs and shows an empty cell. There is no gameplay yet.
+**Status:** milestone 2 of 6. All the game rules are built and tested, but there are no screens for
+them yet: the game still shows an empty cell.
 
 ## Set up
 
@@ -40,6 +41,15 @@ uv run --directory server uvicorn app.main:app --port 8000
 
 ```bash
 ./check.sh
+```
+
+## Check the difficulty
+
+Plays thousands of offline runs and prints the win rates. Add three numbers to try other
+difficulties for safe, risky and absurd plans.
+
+```bash
+npm --prefix game run simulate -- 9 10 11
 ```
 
 ## Layout

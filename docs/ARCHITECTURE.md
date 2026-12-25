@@ -1,6 +1,6 @@
 # Jailbreak: architecture plan
 
-Status: accepted 26 Dec 2026. Milestone 1 is built.
+Status: accepted 26 Dec 2026. Milestones 1 and 2 are built.
 
 This is a brand-new game. No code, content, names or art come from the old Godot project.
 
@@ -215,20 +215,26 @@ Sheet layout: 4 columns (frames) by 8 rows (idle and walk, each in 4 directions)
 
 ## 6. Problems found in the spec
 
-1. **The game is probably too easy.** I simulated 100,000 runs per strategy using the spec's numbers, mock persuasion and no power-ups. Real results will differ, but power-ups mostly help the player.
+1. **The spec's difficulty is too easy.** `npm run simulate` plays 5,000 offline runs per strategy on the real rules, power-ups included. The crew's reactions are the mock ones, so live AI will differ.
 
-   | Difficulty (safe / risky / absurd) | Player choosing randomly wins | Player choosing well wins |
+   | Difficulty (safe / risky / absurd) | Random choices, silent | Good choices, 3 messages |
    |---|---|---|
-   | 7 / 8 / 9 (spec) | 82% | 94% |
-   | 8 / 9 / 10 | 58% | 78% |
-   | 9 / 10 / 11 | 31% | 52% |
+   | 7 / 8 / 9 (spec) | 90% win | 97% win |
+   | 8 / 9 / 10 (current) | 70% | 88% |
+   | 9 / 10 / 11 | 46% | 68% |
+   | 10 / 11 / 12 | 22% | 43% |
 
-   Plan: start at 8 / 9 / 10 and retune after milestone 3. It is one line in `balance.json`.
+   Changing it is one block in `balance.json`.
 
-2. **Small rules to settle.** Proposed readings:
+   Also watch how often the player gets their way: with the spec's 35% switching chance, three messages for the same option win the vote 95% of the time. That leaves few votes where a broken promise changes the plan. Judge this by playing in milestone 3.
+
+2. **Rules the spec leaves open.** Built this way:
    - Master Spoon rerolls the first result that isn't a success, messy included.
    - Flake modifiers from power-ups apply before the 5–60% clamp.
    - If the player's vote doesn't count, their stats don't count for that roll either.
+   - A reroll replaces the first roll, even if it is worse.
+   - Power-ups already taken aren't offered again.
+   - In mock mode, conviction is 3 for an option the companion likes, 1 for one they hate, and 2 otherwise.
 
 ## 7. Build order
 

@@ -1,0 +1,105 @@
+{
+  "players": [
+    { "id": "planner", "name": "Overthinking Omi", "stats": { "brawn": 1, "brains": 5, "sneak": 3, "charm": 2 } },
+    { "id": "bruiser", "name": "Gentle Goliath", "stats": { "brawn": 5, "brains": 1, "sneak": 2, "charm": 3 } },
+    { "id": "talker", "name": "Smooth Suri", "stats": { "brawn": 2, "brains": 2, "sneak": 3, "charm": 4 } }
+  ],
+  "companions": [
+    {
+      "id": "chef",
+      "name": "Chef Bhaji",
+      "stats": { "brawn": 3, "brains": 2, "sneak": 2, "charm": 4 },
+      "reliability": "solid",
+      "likes": ["social", "absurd"],
+      "hates": ["violent"],
+      "personality": "Relates everything to cooking and is easily offended about food",
+      "insultStyle": "Food comparisons",
+      "rival": "muscle",
+      "exampleLine": "Your plan is like your cooking: raw, and somebody gets hurt."
+    },
+    {
+      "id": "professor",
+      "name": "Professor Maybe",
+      "stats": { "brawn": 1, "brains": 5, "sneak": 2, "charm": 2 },
+      "reliability": "shaky",
+      "likes": ["clever"],
+      "hates": ["absurd"],
+      "personality": "Agrees, then finds a flaw in agreeing",
+      "insultStyle": "Long, polite and devastating",
+      "rival": "conspiracy",
+      "exampleLine": "I have marked your idea out of ten. I needed a minus sign."
+    },
+    {
+      "id": "granny",
+      "name": "Granny Knuckles",
+      "stats": { "brawn": 4, "brains": 3, "sneak": 3, "charm": 3 },
+      "reliability": "solid",
+      "likes": ["violent", "clever"],
+      "hates": ["social"],
+      "personality": "Sweet voice, alarming suggestions",
+      "insultStyle": "Sweet words, savage meaning",
+      "rival": "influencer",
+      "exampleLine": "Bless you, dear. Is the thinking part broken?"
+    },
+    {
+      "id": "conspiracy",
+      "name": "Tinfoil Tony",
+      "stats": { "brawn": 2, "brains": 3, "sneak": 4, "charm": 1 },
+      "reliability": "chaos",
+      "likes": ["sneaky", "absurd"],
+      "hates": ["social"],
+      "personality": "Thinks every plan is a trap set by pigeons",
+      "insultStyle": "Accuses people of working for the pigeons",
+      "rival": "lawyer",
+      "exampleLine": "That's exactly what a pigeon would say."
+    },
+    {
+      "id": "influencer",
+      "name": "Vlog Vicky",
+      "stats": { "brawn": 1, "brains": 2, "sneak": 2, "charm": 5 },
+      "reliability": "shaky",
+      "likes": ["social", "absurd"],
+      "hates": ["sneaky"],
+      "personality": "Judges plans by how good the footage would be",
+      "insultStyle": "Reviews people like bad content",
+      "rival": "sleeper",
+      "exampleLine": "Zero energy. I'm unfollowing you in real life."
+    },
+    {
+      "id": "sleeper",
+      "name": "Sleepy Sam",
+      "stats": { "brawn": 3, "brains": 2, "sneak": 5, "charm": 1 },
+      "reliability": "chaos",
+      "likes": ["sneaky"],
+      "hates": ["violent"],
+      "personality": "Falls asleep mid-sentence and wakes with new opinions",
+      "insultStyle": "Lazy one-liners, half asleep",
+      "rival": "professor",
+      "exampleLine": "I dreamed about your plan. I woke up to escape it."
+    },
+    {
+      "id": "lawyer",
+      "name": "Almost-a-Lawyer Lee",
+      "stats": { "brawn": 1, "brains": 4, "sneak": 1, "charm": 4 },
+      "reliability": "shaky",
+      "likes": ["clever", "social"],
+      "hates": ["violent"],
+      "personality": "Wants every promise in writing, then finds a loophole",
+      "insultStyle": "Fake legal charges",
+      "rival": "granny",
+      "exampleLine": "I'm charging you with first-degree stupidity."
+    },
+    {
+      "id": "muscle",
+      "name": "Tiny Tank",
+      "stats": { "brawn": 5, "brains": 1, "sneak": 1, "charm": 3 },
+      "reliability": "solid",
+      "likes": ["violent"],
+      "hates": ["clever"],
+      "personality": "Enormous, tender-hearted, solves things by lifting them",
+      "insultStyle": "Accidentally cruel honesty",
+      "rival": "chef",
+      "exampleLine": "I like you. Your idea makes me sad."
+    }
+  ]
+}

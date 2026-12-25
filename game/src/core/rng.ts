@@ -25,21 +25,25 @@ export function createRng(seed: number): RunRng {
   return (name) => {
     let stream = streams.get(name);
     if (!stream) {
-      stream = createStream(hash(`${seed}:${name}`));
+      stream = streamFrom(mulberry32(hash(`${seed}:${name}`)));
       streams.set(name, stream);
     }
     return stream;
   };
 }
 
-function createStream(state: number): Stream {
-  // Mulberry32: small, fast, and identical in every browser.
-  const next = () => {
+/** Small, fast, and identical in every browser. */
+function mulberry32(state: number): () => number {
+  return () => {
     state = (state + 0x6d2b79f5) | 0;
     let t = Math.imul(state ^ (state >>> 15), 1 | state);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** Builds a stream from any source of numbers, so tests can script the luck. */
+export function streamFrom(next: () => number): Stream {
   const int = (min: number, max: number) => min + Math.floor(next() * (max - min + 1));
   return {
     next,

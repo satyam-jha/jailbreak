@@ -1,0 +1,25 @@
+{
+  "crewSize": 4,
+  "draftOffer": 3,
+  "tasksPerRun": 3,
+  "statCap": 6,
+  "dieSides": 6,
+  "heat": { "start": 0, "max": 5 },
+  "messages": { "perHuddle": 3, "maxLength": 200 },
+  "openingStance": { "like": 1, "hate": -1, "noise": 0.9 },
+  "flake": {
+    "base": { "solid": 10, "shaky": 25, "chaos": 40 },
+    "conviction": { "1": 10, "2": 0, "3": -10 },
+    "min": 5,
+    "max": 60,
+    "maxPerVote": 2
+  },
+  "options": {
+    "safe": { "difficulty": 8, "heatOnSuccess": 0 },
+    "risky": { "difficulty": 9, "heatOnSuccess": -1 },
+    "absurd": { "difficulty": 10, "heatOnSuccess": -2 }
+  },
+  "results": { "messyMaxMiss": 2, "heatOnMessy": 1, "heatOnFail": 2 },
+  "powerupOffer": { "normal": 4, "catch": 1 },
+  "mock": { "switchChance": 35, "likePoints": 25, "hatePoints": -25 }
+}

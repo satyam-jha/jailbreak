@@ -1,0 +1,245 @@
+{
+  "tasks": [
+    {
+      "id": "cell",
+      "name": "Get out of the cell",
+      "problem": "The door is locked, the guard is bored, and dinner smells illegal.",
+      "options": [
+        {
+          "id": "A",
+          "type": "safe",
+          "text": "Pick the lock with a spoon",
+          "stat": "brains",
+          "tags": [
+            "clever"
+          ]
+        },
+        {
+          "id": "B",
+          "type": "risky",
+          "text": "Bend the bars",
+          "stat": "brawn",
+          "tags": [
+            "violent"
+          ]
+        },
+        {
+          "id": "C",
+          "type": "absurd",
+          "text": "Convince the guard the cell is haunted",
+          "stat": "charm",
+          "tags": [
+            "absurd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canteen",
+      "name": "Cross the canteen",
+      "problem": "Two hundred prisoners, six guards, and one exit on the far side of the soup.",
+      "options": [
+        {
+          "id": "A",
+          "type": "safe",
+          "text": "Join the lunch queue and blend in",
+          "stat": "sneak",
+          "tags": [
+            "sneaky"
+          ]
+        },
+        {
+          "id": "B",
+          "type": "risky",
+          "text": "Start a food fight",
+          "stat": "brawn",
+          "tags": [
+            "violent"
+          ]
+        },
+        {
+          "id": "C",
+          "type": "absurd",
+          "text": "Pose as the health inspector",
+          "stat": "charm",
+          "tags": [
+            "social",
+            "absurd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": "Steal the laundry keys",
+      "problem": "The laundry guard wears the keys on his belt and his heart on his sleeve.",
+      "options": [
+        {
+          "id": "A",
+          "type": "safe",
+          "text": "Lift them while he naps",
+          "stat": "sneak",
+          "tags": [
+            "sneaky"
+          ]
+        },
+        {
+          "id": "B",
+          "type": "risky",
+          "text": "Trade gossip for them",
+          "stat": "charm",
+          "tags": [
+            "social"
+          ]
+        },
+        {
+          "id": "C",
+          "type": "absurd",
+          "text": "Hide in a giant pile of socks",
+          "stat": "sneak",
+          "tags": [
+            "absurd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dog",
+      "name": "Get past the guard dog",
+      "problem": "His name is Biscuit. He has never once been a good boy.",
+      "options": [
+        {
+          "id": "A",
+          "type": "safe",
+          "text": "Work out its walking pattern",
+          "stat": "brains",
+          "tags": [
+            "clever"
+          ]
+        },
+        {
+          "id": "B",
+          "type": "risky",
+          "text": "Dash past it",
+          "stat": "brawn",
+          "tags": [
+            "violent"
+          ]
+        },
+        {
+          "id": "C",
+          "type": "absurd",
+          "text": "Bark back with confidence",
+          "stat": "charm",
+          "tags": [
+            "absurd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "name": "Shut off the cameras",
+      "problem": "Every corridor is on film, and nobody here has a good side.",
+      "options": [
+        {
+          "id": "A",
+          "type": "safe",
+          "text": "Pull the right cable",
+          "stat": "brains",
+          "tags": [
+            "clever"
+          ]
+        },
+        {
+          "id": "B",
+          "type": "risky",
+          "text": "Break the fuse box",
+          "stat": "brawn",
+          "tags": [
+            "violent"
+          ]
+        },
+        {
+          "id": "C",
+          "type": "absurd",
+          "text": "Perform a musical as a distraction",
+          "stat": "charm",
+          "tags": [
+            "social",
+            "absurd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Raid the warden's office",
+      "problem": "The gate codes are in his desk. Unfortunately, so are his feet.",
+      "options": [
+        {
+          "id": "A",
+          "type": "safe",
+          "text": "Slip in through the vent",
+          "stat": "sneak",
+          "tags": [
+            "sneaky"
+          ]
+        },
+        {
+          "id": "B",
+          "type": "risky",
+          "text": "Fake a phone call from his boss",
+          "stat": "charm",
+          "tags": [
+            "social"
+          ]
+        },
+        {
+          "id": "C",
+          "type": "absurd",
+          "text": "Swap his chair and watch him panic",
+          "stat": "brains",
+          "tags": [
+            "absurd"
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "id": "gate",
+    "name": "The main gate",
+    "problem": "One gate, one chance, and freedom parked just outside.",
+    "options": [
+      {
+        "id": "A",
+        "type": "safe",
+        "text": "Hide in the delivery van",
+        "stat": "sneak",
+        "tags": [
+          "sneaky"
+        ]
+      },
+      {
+        "id": "B",
+        "type": "risky",
+        "text": "Ram the gate with the bin lorry",
+        "stat": "brawn",
+        "tags": [
+          "violent"
+        ]
+      },
+      {
+        "id": "C",
+        "type": "absurd",
+        "text": "Walk out as a wedding party",
+        "stat": "charm",
+        "tags": [
+          "social",
+          "absurd"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "powerups": [
+    {
+      "id": "lucky_sock",
+      "name": "Lucky Sock",
+      "kind": "normal",
+      "text": "+1 to the next roll",
+      "effects": {
+        "rollBonus": 1
+      }
+    },
+    {
+      "id": "extra_pudding",
+      "name": "Extra Pudding",
+      "kind": "normal",
+      "text": "−1 heat now",
+      "effects": {
+        "heat": -1
+      }
+    },
+    {
+      "id": "protein_soap",
+      "name": "Protein Soap",
+      "kind": "normal",
+      "text": "+1 Brawn for everyone",
+      "effects": {
+        "stats": {
+          "brawn": 1
+        }
+      }
+    },
+    {
+      "id": "stolen_crossword",
+      "name": "Stolen Crossword",
+      "kind": "normal",
+      "text": "+1 Brains for everyone",
+      "effects": {
+        "stats": {
+          "brains": 1
+        }
+      }
+    },
+    {
+      "id": "quiet_slippers",
+      "name": "Quiet Slippers",
+      "kind": "normal",
+      "text": "+1 Sneak for everyone",
+      "effects": {
+        "stats": {
+          "sneak": 1
+        }
+      }
+    },
+    {
+      "id": "fake_moustache",
+      "name": "Fake Moustache",
+      "kind": "normal",
+      "text": "+1 Charm for everyone",
+      "effects": {
+        "stats": {
+          "charm": 1
+        }
+      }
+    },
+    {
+      "id": "friendship_bracelet",
+      "name": "Friendship Bracelet",
+      "kind": "normal",
+      "text": "−10 points to every flake chance in the next vote",
+      "effects": {
+        "flakePoints": -10
+      }
+    },
+    {
+      "id": "master_spoon",
+      "name": "Master Spoon",
+      "kind": "normal",
+      "text": "Reroll the next failed roll once",
+      "effects": {
+        "rerolls": 1
+      }
+    },
+    {
+      "id": "golden_shoes",
+      "name": "Golden Shoes",
+      "kind": "catch",
+      "text": "+2 Charm for everyone",
+      "effects": {
+        "stats": {
+          "charm": 2
+        }
+      },
+      "catch": {
+        "text": "+1 heat now",
+        "effects": {
+          "heat": 1
+        }
+      }
+    },
+    {
+      "id": "energy_drink",
+      "name": "Mystery Energy Drink",
+      "kind": "catch",
+      "text": "+2 to the next roll",
+      "effects": {
+        "rollBonus": 2
+      },
+      "catch": {
+        "text": "+15 points to every flake chance in the next vote",
+        "effects": {
+          "flakePoints": 15
+        }
+      }
+    },
+    {
+      "id": "guards_radio",
+      "name": "Guard's Radio",
+      "kind": "catch",
+      "text": "−2 heat now",
+      "effects": {
+        "heat": -2
+      },
+      "catch": {
+        "text": "Only 2 player messages in the next huddle",
+        "effects": {
+          "messageLimit": 2
+        }
+      }
+    },
+    {
+      "id": "truth_serum",
+      "name": "Truth Serum",
+      "kind": "catch",
+      "text": "Shows exact flake chances in the next huddle",
+      "effects": {
+        "showFlakeChances": true
+      },
+      "catch": {
+        "text": "Your vote doesn't count in the next vote",
+        "effects": {
+          "playerVoteCounts": false
+        }
+      }
+    }
+  ]
+}
