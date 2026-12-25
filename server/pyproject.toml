@@ -1,0 +1,26 @@
+[project]
+name = "jailbreak-server"
+version = "0.1.0"
+description = "Stateless dialogue server for Jailbreak"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.5",
+    "uvicorn>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

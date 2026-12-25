@@ -1,23 +1,23 @@
-# Godot
+# Old Godot editor cache
 .godot/
-.import/
-export.cfg
-export_credentials.cfg
-*.translation
 
-# Builds
-build/
-*.pck
-*.zip
+# Node
+node_modules/
+dist/
+test-results/
+playwright-report/
 
-# Editor / OS
-.vscode/
-.idea/
-*.swp
-.DS_Store
-Thumbs.db
-*:Zone.Identifier
-
-# Python tooling
+# Python
+.venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Editor and OS
+.DS_Store
+.vscode/
+.idea/

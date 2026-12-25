@@ -1,0 +1,26 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #12151c;
+  color: #f4efe4;
+  font-family: ui-rounded, system-ui, sans-serif;
+}
+
+#world,
+#ui {
+  position: fixed;
+  inset: 0;
+}
+
+/* The interface sits over the room but lets clicks through, except on controls. */
+#ui {
+  pointer-events: none;
+}
+
+.room-title h1 {
+  margin: 16px 20px;
+  font-size: 20px;
+  text-shadow: 0 2px 0 #12151c;
+}
