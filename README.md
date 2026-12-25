@@ -2,7 +2,7 @@
 
 A funny top-down 2D jail-escape game with AI companions who break their promises.
 
-**Status:** milestone 4 of 6. A full run is playable offline with canned lines, or live with Gemini or
+**Status:** milestone 5 of 6. A full run is playable offline with canned lines, or live with Gemini or
 Claude writing the crew's dialogue. Real runs have been played with Gemini. Claude is only
 tested against a stand-in. Art is placeholder and there is no sound yet.
 
@@ -64,6 +64,18 @@ Then open http://localhost:5173/?ai=live. To make live the default, set `ai_mode
 If the server is off, slow or gets an unusable reply, that round uses canned lines and the game carries
 on. The browser console and the server log say why. The server also logs the tokens used by each call;
 lines with the same `session` belong to the same run.
+
+## Check the companions' quality
+
+After changing the prompts, a persona or the model, play the 20 scripted arguments in
+`server/evals/arguments.json` with the real AI. It makes 60 calls, about five minutes on Gemini's free tier:
+
+```bash
+uv run --directory server python -m evals.run
+```
+
+Then read [docs/companion-check.md](docs/companion-check.md). Code checks the replies are valid and counts
+who was persuaded, but only a reader can tell whether a line is funny and fits its speaker's choice.
 
 ## After changing the server's API
 

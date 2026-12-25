@@ -52,6 +52,9 @@ class StanceDraft(BaseModel):
 class LineDraft(BaseModel):
     speaker: Annotated[CompanionId, _lower]
     to: Annotated[Target, _lower]
+    speaker_backs: Annotated[OptionId, _upper] = Field(
+        description="What the speaker backs at the end of this round. The text must fit it."
+    )
     text: str
     mood: Annotated[Mood, _lower]
 
@@ -59,7 +62,8 @@ class LineDraft(BaseModel):
 class HuddleDraft(BaseModel):
     """In thinking order: judge the message, settle who is persuaded, then write what they say.
 
-    The game never sees `player_argument` or `why`. They only make the rest more consistent.
+    The game never sees `player_argument`, `why` or `speaker_backs`. They only make the rest
+    more consistent.
     """
 
     player_argument: Literal["none", "weak", "good"]
@@ -106,6 +110,10 @@ def finish_huddle(draft: HuddleDraft, request: HuddleRequest) -> HuddleReply:
         known = line.to in crew or line.to in ("player", "all")
         to = line.to if known and line.to != line.speaker else "all"
         lines.append(Line(speaker=line.speaker, to=to, text=text, mood=line.mood))
+    said = {line.text for past in request.history for line in past.lines}
+    fresh = [line for line in lines if line.text not in said]
+    if len(fresh) >= MIN_LINES:
+        lines = fresh
     lines = lines[: MAX_OPENING_LINES if request.round == 0 else MAX_LINES]
     if len(lines) < MIN_LINES:
         raise BadDraft("too few lines")

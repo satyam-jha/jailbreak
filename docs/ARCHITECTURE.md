@@ -1,6 +1,6 @@
 # Jailbreak: architecture plan
 
-Status: accepted 26 Dec 2026. Milestones 1 to 4 are built. Real runs have been played with Gemini, not yet with Claude.
+Status: accepted 26 Dec 2026. Milestones 1 to 5 are built. Real runs have been played with Gemini, not yet with Claude.
 
 This is a brand-new game. No code, content, names or art come from the old Godot project.
 
@@ -86,6 +86,7 @@ jailbreak/
   server/
     app/                 main, schemas, content, prompts, provider, drafts, limits
     personas/            one file per companion
+    evals/               20 scripted arguments, played with the real AI
     tests/
     .env.example
   docs/

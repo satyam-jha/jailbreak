@@ -248,6 +248,16 @@ def test_a_line_that_names_a_companion_is_aimed_at_them(client: TestClient) -> N
     assert [line["to"] for line in lines] == ["player", "granny", "player", "player"]
 
 
+def test_a_line_said_before_is_dropped(client: TestClient) -> None:
+    def repeat(draft: dict[str, Any]) -> None:
+        draft["lines"][2].update(text="Food fight, dears.")
+
+    use(edited(repeat))
+    lines = client.post("/v1/huddle", json=REACTION).json()["lines"]
+    assert len(lines) == 3
+    assert "Food fight, dears." not in [line["text"] for line in lines]
+
+
 def test_shorten() -> None:
     assert shorten("  two\n words ", 20) == "two words"
     assert shorten("x" * 140, 140) == "x" * 140

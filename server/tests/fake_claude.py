@@ -62,11 +62,11 @@ def play_along(body: dict[str, Any]) -> dict[str, Any]:
     if "broken_promises" in data:
         return {
             "excuses": [
-                {"companion": flake["companion"], "text": f"Live excuse {flake['promised']}."}
+                {"companion": flake["companion"], "text": f"Live excuse {flake['promised'][0]}."}
                 for flake in data["broken_promises"]
             ]
         }
-    stances = dict(data["crew_and_what_they_back_now"])
+    stances = {id: plan[0] for id, plan in data["crew_and_what_they_back_now"].items()}
     crew = list(stances)
     if "player_says" in data:
         stances[crew[0]] = "B"
@@ -81,6 +81,7 @@ def play_along(body: dict[str, Any]) -> dict[str, Any]:
             {
                 "speaker": id,
                 "to": crew[(i + 1) % 4],
+                "speaker_backs": stances[id],
                 "text": f"Live line {turn}-{i}.",
                 "mood": "smug",
             }
