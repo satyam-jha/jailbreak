@@ -7,6 +7,11 @@ export const playerAt = (page: Page) => page.locator('canvas').getAttribute('dat
 
 export async function startRun(page: Page, seed: number, ai = 'mock'): Promise<void> {
   await page.goto(`/?seed=${seed}&ai=${ai}`);
+  await draftCrew(page);
+}
+
+/** From the title screen to the first room, always taking the first card. */
+export async function draftCrew(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Start a breakout' }).click();
   await page.locator('.card').first().click();
   for (let picked = 1; picked <= 4; picked++) {

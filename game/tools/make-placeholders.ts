@@ -278,5 +278,19 @@ for (const [id, image] of Object.entries(images)) {
   drawn += 1;
 }
 for (const id of audio) manifest[id] = old[id] ?? { file: null, source: 'missing', licence: '' };
+
+/** The desktop app's icon: the planner behind bars. Delete it to have it drawn again. */
+const iconPath = join(import.meta.dirname, '../../desktop/build/icon.png');
+if (!existsSync(iconPath)) {
+  const face = await sharp(Buffer.from(portrait('planner'))).resize(704, 704, { kernel: 'nearest' }).png().toBuffer();
+  const back = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">${box(100, 100, 824, 824, '#5fa3ad', 180)}</svg>`;
+  const bars = [232, 416, 600, 784].map((x) => box(x - 24, 100, 48, 824, INK)).join('');
+  const front = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">${bars}</svg>`;
+  mkdirSync(dirname(iconPath), { recursive: true });
+  await sharp(Buffer.from(back))
+    .composite([{ input: face, left: 160, top: 200 }, { input: Buffer.from(front) }])
+    .png()
+    .toFile(iconPath);
+}
 writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`Drew ${drawn} placeholder images`);

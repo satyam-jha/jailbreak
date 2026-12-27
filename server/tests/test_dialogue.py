@@ -350,12 +350,32 @@ def test_logs_have_tokens_but_not_the_players_words(
     assert "lunch queue" not in caplog.text
 
 
+def test_the_ai_log_is_off_unless_asked_for(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+) -> None:
+    file = tmp_path / "ai-log.txt"
+    use(play_along)
+    monkeypatch.delenv("AI_LOG_FILE", raising=False)
+    client.post("/v1/huddle", json=REACTION)
+    assert not file.exists()
+
+    monkeypatch.setenv("AI_LOG_FILE", str(file))
+    client.post("/v1/huddle", json=REACTION)
+    use(lambda _: message("not json"))
+    client.post("/v1/huddle", json=REACTION)
+    text = file.read_text()
+    assert text.count("--- SENT") == text.count("--- GOT BACK") == 2
+    assert "lunch queue" in text and "Live line 1-0." in text
+    assert "NOTHING USABLE" in text
+
+
 def test_only_the_game_may_call_from_a_browser(client: TestClient) -> None:
     ask = {
         "Access-Control-Request-Method": "POST",
         "Access-Control-Request-Headers": "content-type",
     }
-    allowed = client.options("/v1/huddle", headers={"Origin": "http://localhost:5173", **ask})
+    for game in ("http://localhost:5173", "app://game"):
+        allowed = client.options("/v1/huddle", headers={"Origin": game, **ask})
+        assert allowed.headers["access-control-allow-origin"] == game
     refused = client.options("/v1/huddle", headers={"Origin": "https://evil.example", **ask})
-    assert allowed.headers["access-control-allow-origin"] == "http://localhost:5173"
     assert refused.status_code == 400

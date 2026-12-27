@@ -1,6 +1,6 @@
 # Jailbreak: architecture plan
 
-Status: accepted 26 Dec 2026. Milestones 1 to 5 are built. Real runs have been played with Gemini, not yet with Claude.
+Status: accepted 26 Dec 2026. All six milestones are built. Real runs have been played with Gemini, not yet with Claude. The Windows app is untested.
 
 This is a brand-new game. No code, content, names or art come from the old Godot project.
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/app-builder-lib/scheme.json",
+  "appId": "game.jailbreak.desktop",
+  "productName": "Jailbreak",
+  "directories": { "output": "release", "buildResources": "build" },
+  "files": ["main.js", "package.json", "!node_modules", { "from": "../game/dist", "to": "game" }],
+  "icon": "build/icon.png",
+  "publish": null,
+  "electronLanguages": ["en", "en-US"],
+  "electronFuses": { "runAsNode": false, "enableNodeOptionsEnvironmentVariable": false, "onlyLoadAppFromAsar": true },
+  "mac": {
+    "target": [{ "target": "dmg", "arch": ["arm64"] }],
+    "category": "public.app-category.games",
+    "identity": "-",
+    "hardenedRuntime": false,
+    "artifactName": "Jailbreak-${version}-mac-${arch}.${ext}"
+  },
+  "toolsets": { "nsis": "1.2.1" },
+  "win": {
+    "target": [{ "target": "nsis", "arch": ["x64"] }],
+    "artifactName": "Jailbreak-${version}-windows-${arch}.${ext}"
+  }
+}

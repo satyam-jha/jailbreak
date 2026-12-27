@@ -32,7 +32,14 @@ report game-typecheck game-lint game-unit game-build game-api-types server-lint 
 
 if [ "$(cat "$logs/game-build.code")" = 0 ]; then
   start game-browser npm --prefix game run test:browser
-  wait
-  report game-browser
+  if [ -d desktop/node_modules/electron ]; then
+    start desktop-app npm --prefix game run test:desktop
+    wait
+    report game-browser desktop-app
+  else
+    wait
+    report game-browser
+    echo "skip  desktop-app (run: npm --prefix desktop ci)"
+  fi
 fi
 exit $failed

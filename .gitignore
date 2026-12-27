@@ -14,8 +14,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Secrets
+# Secrets, and what players typed
 .env
+server/ai-log.txt
+
+# Finished desktop apps
+desktop/release/
 
 # Editor and OS
 .DS_Store

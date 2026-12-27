@@ -5,6 +5,7 @@ import logging
 import os
 import time
 from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import Any, NamedTuple
 
 import anthropic
@@ -41,6 +42,21 @@ class Provider(ABC):
         self.model = model
 
     async def write[T: BaseModel](self, prompt: str, draft: type[T], label: str) -> T:
+        """Asks the AI, and keeps a copy of both sides if AI_LOG_FILE is set."""
+        started = time.monotonic()
+        got = ""
+        try:
+            answer = await self._write(prompt, draft, label)
+            got = answer.model_dump_json(indent=1)
+            return answer
+        except NoReply as error:
+            got = f"NOTHING USABLE: {error}\n{error.__cause__ or ''}"
+            raise
+        finally:
+            seconds = time.monotonic() - started
+            _keep(f"{label} model={self.model} seconds={seconds:.1f}", prompt, got)
+
+    async def _write[T: BaseModel](self, prompt: str, draft: type[T], label: str) -> T:
         started = time.monotonic()
         try:
             # A total limit. The clients' own timeouts only limit each wait for data.
@@ -187,6 +203,23 @@ class Gemini(Provider):
             await asyncio.sleep(RETRY_SECONDS)
             response = await self._client.post(self.URL, headers=headers, json=body)
         return response
+
+
+def _keep(title: str, sent: str, got: str) -> None:
+    """For development only: the file holds what players typed. It never holds a key.
+
+    The system prompt is left out, because it is the same every time. See app/prompts.py.
+    """
+    name = os.environ.get("AI_LOG_FILE")
+    if not name:
+        return
+    now = time.strftime("%Y-%m-%d %H:%M:%S")
+    entry = f"===== {now} {title}\n\n--- SENT\n{sent}\n\n--- GOT BACK\n{got}\n\n\n"
+    try:
+        with (Path(__file__).parents[1] / name).open("a", encoding="utf-8") as file:
+            file.write(entry)
+    except OSError as error:
+        log.warning("Could not write AI_LOG_FILE: %s", error)
 
 
 def _reason(body: Any) -> str:

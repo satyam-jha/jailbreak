@@ -23,8 +23,8 @@ log.setLevel(logging.INFO)
 if not log.handlers:
     log.addHandler(logging.StreamHandler())
 
-# The dev server and the finished build, on this machine.
-LOCAL_GAME = "http://localhost:5173,http://localhost:4173"
+# The dev server and the finished build on this machine, and the desktop app.
+LOCAL_GAME = "http://localhost:5173,http://localhost:4173,app://game"
 
 
 @lru_cache

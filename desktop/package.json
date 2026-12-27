@@ -1,0 +1,21 @@
+{
+  "name": "jailbreak-desktop",
+  "productName": "Jailbreak",
+  "description": "A funny jail-escape game with companions who can't keep a promise",
+  "author": "Jailbreak",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:game": "npm --prefix ../game run build",
+    "build:mac": "npm run build:game && electron-builder --mac",
+    "build:windows": "npm run build:game && electron-builder --win",
+    "test": "npm --prefix ../game run test:desktop"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

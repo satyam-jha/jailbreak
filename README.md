@@ -2,9 +2,9 @@
 
 A funny top-down 2D jail-escape game with AI companions who break their promises.
 
-**Status:** milestone 5 of 6. A full run is playable offline with canned lines, or live with Gemini or
-Claude writing the crew's dialogue. Real runs have been played with Gemini. Claude is only
-tested against a stand-in. Art is placeholder and there is no sound yet.
+**Status:** all six milestones of the base version are built. A full run is playable offline with canned lines, or live with Gemini or
+Claude writing the crew's dialogue, in the browser or as a desktop app. Real runs have been played with Gemini. Claude is only
+tested against a stand-in, and the Windows app has never been run. Art is placeholder and there is no sound yet.
 
 ## Set up
 
@@ -86,10 +86,58 @@ forget:
 npm --prefix game run api-types
 ```
 
+## See what the AI sends back
+
+With `AI_LOG_FILE=ai-log.txt` in `server/.env`, the server writes both sides of every call to
+`server/ai-log.txt`: what the game asked, and the AI's exact answer or why it was unusable. Watch it live:
+
+```bash
+tail -f server/ai-log.txt
+```
+
+It includes what players type, so leave it off on any server other people use. Git ignores the file, and
+it keeps growing until you delete it. The instructions sent with every call are in `server/app/prompts.py`.
+
+## Desktop app
+
+It is the same game in its own window, and it uses the same server on this computer at port 8000. Start
+the server first for live companions. Without it, the app uses canned lines.
+
+```bash
+npm --prefix desktop ci
+```
+
+Build and open the Mac app (Apple silicon):
+
+```bash
+npm --prefix desktop run build:mac
+```
+
+```bash
+open desktop/release/mac-arm64/Jailbreak.app
+```
+
+Build the Windows installer, which also works from a Mac:
+
+```bash
+npm --prefix desktop run build:windows
+```
+
+Both land in `desktop/release/`: a `.dmg` to share with Mac users and an `.exe` installer for Windows.
+Neither is signed with a paid developer certificate, so both systems warn before opening a copy that was
+downloaded. To try changes without packaging, run `npm --prefix desktop start` after building the game.
+
 ## Run every check
 
 ```bash
 ./check.sh
+```
+
+It opens the desktop app for about 25 seconds. That part needs the screen on, and is skipped if
+`desktop/` isn't set up. To test the packaged Mac app instead:
+
+```bash
+JAILBREAK_APP="$PWD/desktop/release/mac-arm64/Jailbreak.app/Contents/MacOS/Jailbreak" npm --prefix desktop test
 ```
 
 ## Check the difficulty
@@ -117,7 +165,7 @@ npm --prefix game run placeholders
 | `content/` | Characters, tasks, power-ups and canned lines, shared by game and server |
 | `game/` | The browser game: `src/core` rules, `src/ai` brains, `src/app` pacing, input and sound, `src/world` Phaser, `src/ui` React |
 | `server/` | FastAPI server, the only part that calls Gemini or Claude |
-| `desktop/` | Electron wrapper (milestone 6) |
+| `desktop/` | Electron wrapper for the Mac and Windows apps |
 | `docs/` | Build spec and architecture plan |
 
 The previous Godot game is kept at the git tag `legacy-godot`.

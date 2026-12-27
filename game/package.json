@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:browser": "playwright test",
+    "test:desktop": "playwright test -c playwright.desktop.config.ts",
     "simulate": "node tools/simulate.ts",
     "placeholders": "node tools/make-placeholders.ts",
     "api-types": "uv run --directory ../server python -m app.openapi > node_modules/.openapi.json && openapi-typescript node_modules/.openapi.json -o src/api/types.ts"
